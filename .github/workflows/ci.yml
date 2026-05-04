@@ -1,0 +1,24 @@
+name: CI - Build y Verificacion
+
+# Esto le dice a GitHub: "Ejecútame cada vez que alguien haga push a main"
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Compilar Proyecto
+    runs-on: ubuntu-latest # Una computadora virtual de GitHub
+
+    steps:
+      - name: 1. Descargar el código
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 3. Compilar el código C#
+        run: dotnet build
